@@ -1,0 +1,55 @@
+{
+  "name": "reposhield",
+  "productName": "RepoShield",
+  "version": "1.0.0",
+  "description": "Revisión de seguridad de repositorios y carpetas locales según OWASP",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "45.3.3",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.reposhield.app",
+    "files": [
+      "electron/**",
+      "index.html",
+      "manifest.webmanifest",
+      "css/**",
+      "js/**",
+      "wasm/engine.wasm",
+      "icons/**",
+      "tools/check.mjs",
+      "tools/mcp.mjs"
+    ],
+    "asarUnpack": [
+      "js/**",
+      "wasm/**",
+      "tools/*.mjs",
+      "electron/folder.js"
+    ],
+    "linux": {
+      "icon": "icons/icon-512.png",
+      "category": "Development"
+    },
+    "mac": {
+      "icon": "icons/icon-512.png"
+    },
+    "win": {
+      "icon": "icons/icon-512.png"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  }
+}

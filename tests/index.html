@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pruebas RepoShield</title>
+<style>body{font:14px/1.5 ui-monospace,monospace;padding:16px;background:#fff;color:#111}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}}</style></head>
+<body><pre id="out">Ejecutando…</pre>
+<script type="module">
+  import { run } from './rules.test.js';
+  const out = document.getElementById('out');
+  out.textContent = '';
+  const res = await run((m) => { out.textContent += m + '\n'; });
+  window.__TEST_RESULT__ = res;
+</script></body></html>

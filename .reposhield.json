@@ -1,0 +1,9 @@
+{
+  "ignore": [
+    { "path": "tests/rules.test.js", "reason": "Casos de prueba de las reglas: las claves y el código vulnerable son falsos a propósito" },
+    { "path": "js/explain.js", "reason": "Ejemplos de código inseguro y seguro que se muestran en el informe, con claves inventadas" },
+    { "path": "js/rules.js", "reason": "Definición de las reglas: sus expresiones regulares contienen el código que buscan" },
+    { "rule": "secret-hardcoded", "path": "tools/build_wasm.py", "reason": "Cadena aleatoria de prueba para el detector de entropía del motor WASM" },
+    { "package": "minimatch", "reason": "Solo la usa electron-builder al empaquetar, con patrones de nuestro package.json; el único arreglo de npm es bajar electron-builder a la v24" }
+  ]
+}

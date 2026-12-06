@@ -1,0 +1,18 @@
+{
+  "name": "RepoShield · Seguridad OWASP para tus repositorios",
+  "short_name": "RepoShield",
+  "description": "Analiza la seguridad de tus repositorios de GitHub según el OWASP Top 10 y aprende a solucionar cada problema.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05090e",
+  "theme_color": "#00a676",
+  "categories": ["developer", "security", "utilities"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

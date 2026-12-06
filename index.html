@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RepoShield · Análisis de seguridad OWASP</title>
+  <meta name="description" content="Analiza la seguridad de tus repositorios de GitHub según el OWASP Top 10 y entiende cómo solucionar cada problema.">
+  <meta name="theme-color" content="#eef3f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#05090e" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.osv.dev https:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Sprite de iconos SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.4-8 9-4.6-.6-8-4.4-8-9V6l8-3z"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.4-8 9-4.6-.6-8-4.4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/><path d="M12 15v2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5L12 2.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5M7.75 4.9l8.5 4.75"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L20 3M16.5 6.5l3 3M14 9l2 2"/></symbol>
+      <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L9 19H5v-4l9.5-9.5z"/><path d="M17 3l4 4M19 5l-2.5 2.5M3 21l2-2M10.5 9.5l2 2M8 12l2 2"/></symbol>
+      <symbol id="i-blueprint" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5.5L19 9v12"/><path d="M9.5 21v-6h5v6"/><path d="M9 11h.01M15 11h.01"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6.5 7-6.5 1.4 0 2.7.3 3.8.9"/><path d="M16.5 15.5l4 4M20.5 15.5l-4 4"/></symbol>
+      <symbol id="i-integrity" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19L12 3.5z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol>
+      <symbol id="i-octagon" viewBox="0 0 24 24"><path d="M8 2.5h8l5.5 5.5v8L16 21.5H8L2.5 16V8L8 2.5z"/><path d="M12 7.5v5.5M12 16.3h.01"/></symbol>
+      <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3h.01"/></symbol>
+      <symbol id="i-circle-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></symbol>
+      <symbol id="i-repo" viewBox="0 0 24 24"><path d="M5 19.5V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2.5z"/><path d="M5 19.5A2 2 0 0 0 7 21.5h12V17"/><path d="M9 7h6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5z"/><path d="M14 3v5h5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14v-4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+      <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6M10.5 6.5l1-1a4.2 4.2 0 0 1 6 6l-1 1M13.5 17.5l-1 1a4.2 4.2 0 0 1-6-6l1-1"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="RepoShield, inicio" data-en-aria-label="RepoShield, home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield-check"/></svg>
+      <span>RepoShield</span>
+    </a>
+    <nav class="topnav" aria-label="Principal" data-en-aria-label="Main">
+      <a href="#/" data-nav="home"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span data-en="Scan">Analizar</span></a>
+      <a href="#/informe" data-nav="report" id="nav-report" hidden><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="Report">Informe</span></a>
+      <a href="#/historial" data-nav="history" id="nav-history" hidden title="Cómo han cambiado tus proyectos de un análisis a otro" data-en-title="How your projects changed from one scan to the next"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span data-en="History">Historial</span></a>
+      <a href="#/guia" data-nav="guide"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="OWASP guides">Guías OWASP</span></a>
+      <button id="install-btn" class="btn btn-ghost" hidden><svg class="ico" aria-hidden="true"><use href="#i-install"/></svg><span data-en="Install">Instalar</span></button>
+      <button id="theme-btn" class="theme-btn" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button id="lang-btn" class="lang-btn" type="button" lang="en" aria-label="Switch to English" title="Switch to English" data-en-aria-label="Cambiar a español" data-en-title="Cambiar a español" data-en-lang="es" data-en="ES">EN</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- INICIO -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg> <span data-en="Based on the OWASP Top 10 · 2025">Basado en OWASP Top 10 · 2025</span></p>
+        <h1 data-en="Is your project secure?">¿Es seguro tu proyecto?</h1>
+        <p class="lead" id="home-lead" data-en="Paste the address of your GitHub repository. We check the code, the configuration and the libraries, and explain each problem in plain language along with how to fix it.">Pega la dirección de tu repositorio de GitHub. Revisamos el código, la configuración y las librerías, y te explicamos cada problema en lenguaje claro y cómo solucionarlo.</p>
+
+        <form id="scan-form" class="scan-form" autocomplete="off">
+          <label for="repo-input" class="sr-only" data-en="URL of the GitHub repository or the website">URL del repositorio de GitHub o de la web</label>
+          <div class="input-wrap">
+            <svg class="ico" aria-hidden="true"><use href="#i-repo"/></svg>
+            <input id="repo-input" name="repo" type="text" inputmode="url" spellcheck="false" required
+              placeholder="https://github.com/usuario/proyecto" data-en-placeholder="https://github.com/user/project" aria-describedby="repo-help" list="recent-inputs">
+            <datalist id="recent-inputs"></datalist>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit">
+            <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> <span data-en="Scan">Analizar</span>
+          </button>
+        </form>
+        <p id="folder-pick" class="folder-pick" hidden>
+          <button type="button" class="btn btn-ghost" id="folder-btn"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> <span data-en="Or scan a folder on your computer">O analiza una carpeta de tu equipo</span></button>
+          <small class="muted" data-en="If it is a git repository, only what you would push: .gitignore is respected.">Si es un repositorio git, solo lo que subirías: se respeta .gitignore.</small>
+        </p>
+        <div class="more-row">
+        <details class="home-more" id="more">
+          <summary data-en="How it works, options and examples">Cómo funciona, opciones y ejemplos</summary>
+          <div class="more-body">
+          <figure class="flow" aria-labelledby="repo-help">
+            <figcaption id="repo-help" class="flow-cap" data-en="What you can enter, and what we check">Qué puedes escribir y qué revisamos</figcaption>
+            <ul class="flow-rows">
+              <li><span class="flow-in"><svg class="ico" aria-hidden="true"><use href="#i-repo"/></svg><span><b data-en="A GitHub repository">Un repositorio de GitHub</b><code data-en="user/project">usuario/proyecto</code></span></span>
+                <svg class="ico flow-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="flow-out" data-en="All its code, configuration and libraries">Todo su código, configuración y librerías</span></li>
+              <li><span class="flow-in"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-en="A website with its repository">Una web con su repositorio</b><small data-en="On GitHub Pages, or it links to its repository">En GitHub Pages, o que enlaza a su repositorio</small></span></span>
+                <svg class="ico flow-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="flow-out" data-en="The published website, and all the code of its repository">La web publicada y todo el código de su repositorio</span></li>
+              <li><span class="flow-in"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-en="Any other website">Cualquier otra web</b><small data-en="Its repository is not found">No se encuentra su repositorio</small></span></span>
+                <svg class="ico flow-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="flow-out" data-en="Only the published page: HTTPS, its HTML and the libraries it loads (limited scan)">Solo la página publicada: HTTPS, su HTML y las librerías que carga (análisis limitado)</span></li>
+              <li id="flow-folder" hidden><span class="flow-in"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span><b data-en="A folder on your computer">Una carpeta de tu equipo</b><small data-en="Desktop app">App de escritorio</small></span></span>
+                <svg class="ico flow-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="flow-out" data-en="The files git would push, including uncommitted changes">Los archivos que git subiría, también los cambios sin confirmar</span></li>
+            </ul>
+            <svg class="ico flow-arrow flow-join" aria-hidden="true"><use href="#i-chevron"/></svg>
+            <div class="flow-result"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><b data-en="A report">Un informe</b><span data-en="Every problem explained simply, with the steps to fix it">Cada problema explicado con sencillez y los pasos para arreglarlo</span></div>
+            <p class="flow-note"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg> <span data-en="The scan runs on your own computer: the code is never sent to a server of ours. No install or account needed.">El análisis se hace en tu propio equipo: el código no se envía a ningún servidor nuestro. No hace falta instalar nada ni crear cuenta.</span></p>
+          </figure>
+        <div class="more-side">
+        <div class="examples" aria-label="Ejemplos" data-en-aria-label="Examples">
+          <span data-en="Try a deliberately vulnerable project:">Probar con un proyecto vulnerable a propósito:</span>
+          <span class="example-chips"><button type="button" class="chip" data-example="OWASP/NodeGoat" data-types="web">OWASP/NodeGoat</button>
+          <button type="button" class="chip" data-example="we45/Vulnerable-Flask-App" data-types="api">Vulnerable-Flask-App</button>
+          <button type="button" class="chip" data-example="digininja/DVWA" data-types="web">DVWA (PHP)</button></span>
+        </div>
+
+        <p class="desktop-note" id="desktop-note"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg> <span data-en="The desktop app can do more: it scans folders on your computer, reads any website and keeps your history in a file of its own.">La app de escritorio puede más: analiza carpetas de tu equipo, lee cualquier web y guarda el historial en un archivo propio.</span></p>
+        <details class="advanced">
+          <summary data-en="Advanced options">Opciones avanzadas</summary>
+          <div class="adv-grid">
+            <label class="field">
+              <span><span data-en="GitHub token">Token de GitHub</span> <small data-en="(optional: private repos and more requests)">(opcional: repos privados y más consultas)</small></span>
+              <input id="token-input" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+              <small class="muted" data-en="Kept only in this tab and only sent to api.github.com. Use a read-only token.">Se guarda solo en esta pestaña y solo se envía a api.github.com. Usa un token de solo lectura.</small>
+            </label>
+            <label class="field">
+              <span data-en="Maximum files to scan">Máximo de archivos a analizar</span>
+              <select id="max-files">
+                <option value="1000" data-en="1,000 (faster)">1.000 (más rápido)</option>
+                <option value="2000" selected data-en="2,000">2.000</option>
+                <option value="0" data-en="No limit (very large repos)">Sin límite (repos muy grandes)</option>
+              </select>
+            </label>
+            <label class="check">
+              <input id="osv-check" type="checkbox" checked>
+              <span><span data-en="Look up libraries on OSV.dev">Consultar las librerías en OSV.dev</span> <small data-en="(only their names and versions are sent; untick it for private packages)">(se envían solo sus nombres y versiones; desmárcalo si son paquetes privados)</small></span>
+            </label>
+            <label class="check">
+              <input id="include-tests" type="checkbox">
+              <span><span data-en="Also count tests, examples and docs in the grade">Contar también pruebas, ejemplos y documentación en la nota</span> <small data-en="(shown separately by default)">(por defecto se muestran aparte)</small></span>
+            </label>
+          </div>
+        </details>
+
+        </div>
+        </div>
+        </details>
+        <button class="lang-btn lang-home" type="button" lang="en" aria-label="Switch to English" title="Switch to English" data-en-aria-label="Cambiar a español" data-en-title="Cambiar a español" data-en-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="EN">ES</span></button>
+        </div>
+        <section id="history" class="history" hidden aria-labelledby="history-title">
+          <h2 id="history-title" class="sr-only" data-en="Recent scans">Análisis recientes</h2>
+          <ul id="history-list"></ul>
+          <button id="clear-history" class="btn btn-ghost" type="button" aria-label="Borrar la lista de análisis recientes" title="Borrar la lista de análisis recientes" data-en-aria-label="Clear the list of recent scans" data-en-title="Clear the list of recent scans"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button>
+        </section>
+      </div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="view-progress" class="view" hidden aria-live="polite">
+      <div class="card progress-card">
+        <div class="scanner-anim" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+          <span class="scanline"></span>
+        </div>
+        <h2 id="progress-title" data-en="Scanning…">Analizando…</h2>
+        <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-title"><span id="pbar-fill"></span></div>
+        <ol class="steps" id="steps">
+          <li data-step="repo" data-en="Connect to the repository">Conectar con el repositorio</li>
+          <li data-step="download" data-en="Download files">Descargar archivos</li>
+          <li data-step="analyze" data-en="Analyze the code">Analizar el código</li>
+          <li data-step="deps" data-en="Check known libraries">Revisar librerías conocidas</li>
+          <li data-step="report" data-en="Prepare the report">Preparar el informe</li>
+        </ol>
+        <p id="progress-detail" class="muted mono"></p>
+        <button id="cancel-btn" class="btn btn-ghost" type="button"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg> <span data-en="Cancel">Cancelar</span></button>
+      </div>
+    </section>
+
+    <!-- ERROR -->
+    <section id="view-error" class="view" hidden>
+      <div class="card error-card" role="alert">
+        <svg class="ico big" aria-hidden="true"><use href="#i-alert"/></svg>
+        <h2 id="error-title" data-en="The scan could not be completed">No se pudo completar el análisis</h2>
+        <p id="error-hint"></p>
+        <form id="token-fix" class="token-fix" hidden autocomplete="off">
+          <h3 data-en="Fix it with a free GitHub token">Arréglalo con un token gratuito de GitHub</h3>
+          <ol class="token-steps">
+            <li><span class="step-n">1</span><b data-en="Open GitHub">Abre GitHub</b>
+              <small><a id="token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-en="The token page opens already filled in">La página del token se abre ya rellena</a></small></li>
+            <li><span class="step-n">2</span><b data-en="Check it and generate it">Revísalo y genéralo</b>
+              <small id="token-step2"></small></li>
+            <li><span class="step-n">3</span><b data-en="Copy it">Cópialo</b>
+              <small data-en="GitHub only shows it once. It starts with github_pat_.">GitHub solo lo muestra una vez. Empieza por github_pat_.</small></li>
+            <li><span class="step-n">4</span><b data-en="Paste it here">Pégalo aquí</b>
+              <small data-en="It is kept only in this tab and only sent to api.github.com.">Se guarda solo en esta pestaña y solo se envía a api.github.com.</small></li>
+          </ol>
+          <div class="token-row">
+            <label for="token-retry" class="sr-only" data-en="GitHub token">Token de GitHub</label>
+            <input id="token-retry" type="password" placeholder="github_pat_…" spellcheck="false" required>
+            <button class="btn btn-primary" type="submit" title="Volver a analizar con este token" data-en-title="Scan again with this token"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg> <span data-en="Try again">Volver a intentarlo</span></button>
+          </div>
+        </form>
+        <a class="btn btn-primary" href="#/"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span data-en="Back">Volver</span></a>
+      </div>
+    </section>
+
+    <!-- INFORME -->
+    <section id="view-report" class="view" hidden></section>
+
+    <!-- GUÍA -->
+    <section id="view-history" class="view" hidden aria-live="polite"></section>
+    <section id="view-guide" class="view" hidden>
+      <div class="page-head">
+        <h1 id="guide-title" data-en="OWASP Top 10 (2025) guide, explained">Guía OWASP Top 10 (2025) explicada</h1>
+        <p class="lead" id="guide-lead" data-en="OWASP is a non-profit organization that publishes the list of the 10 most important security risks in web applications. Here they are, explained:">OWASP es una organización sin ánimo de lucro que publica la lista de los 10 riesgos de seguridad más importantes en aplicaciones web. Así se explican:</p>
+        <div class="std-switch guide-tabs" role="tablist" aria-label="Lista OWASP" data-en-aria-label="OWASP list">
+          <button class="std-opt guide-tab" role="tab" data-std="web" aria-selected="true" aria-controls="guide-list">Web · 2025</button>
+          <button class="std-opt guide-tab" role="tab" data-std="api" aria-selected="false" aria-controls="guide-list">API · 2023</button>
+          <button class="std-opt guide-tab" role="tab" data-std="mobile" aria-selected="false" aria-controls="guide-list" data-en="Mobile · 2024">Móvil · 2024</button>
+        </div>
+      </div>
+      <div id="guide-list" class="guide-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-en="RepoShield runs an automatic static analysis. It is a very useful first review, but it does not replace a professional security audit.">RepoShield realiza un análisis estático automático. Es una primera revisión muy útil, pero no sustituye a una auditoría de seguridad profesional.</p>
+  </footer>
+
+  <!-- «Arréglalo con tu IA»: el prompt para el asistente del editor (lo rellena app.js) -->
+  <dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="prompt-title">
+    <h2 id="prompt-title"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> <span data-en="Fix it with your AI">Arréglalo con tu IA</span></h2>
+    <p class="muted" data-en="Paste it into your editor’s AI assistant, with the project open.">Pégalo en el asistente de IA de tu editor, con el proyecto abierto.</p>
+    <label for="prompt-text" class="sr-only" data-en="Prompt">Prompt</label>
+    <textarea id="prompt-text" readonly spellcheck="false" rows="16"></textarea>
+    <div class="prompt-actions">
+      <span id="prompt-status" class="muted small" role="status"></span>
+      <button class="btn btn-primary" id="prompt-copy" type="button" title="Copiar el prompt" data-en-title="Copy the prompt"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span data-en="Copy">Copiar</span></button>
+      <button class="btn btn-ghost" id="prompt-close" type="button" data-en="Close">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Documento para imprimir / PDF (lo rellena app.js al imprimir) -->
+  <div id="print-report"></div>
+</body>
+</html>
