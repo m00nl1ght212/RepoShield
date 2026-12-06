@@ -21,7 +21,7 @@ function openHistory(file) {
       const { target, date, score, grade, verdict, bySev, keys } = entry;
       const clean = JSON.stringify({ target, date: String(date), score: Number(score), grade: String(grade), verdict: String(verdict), bySev: Object(bySev), keys: Array.isArray(keys) ? keys.map(String) : [] });
       const id = Number(db.prepare('INSERT INTO scans (target, entry, report) VALUES (?, ?, ?)').run(target, clean, report).lastInsertRowid);
-      db.prepare(`DELETE FROM scans WHERE target = ? AND id NOT IN (SELECT id FROM scans WHERE target = ? ORDER BY id DESC LIMIT ${PER_TARGET})`).run(target, target);
+      db.prepare(`DELETE FROM scans WHERE target = ? AND id NOT IN (SELECT id FROM scans WHERE target = ? ORDER BY id DESC LIMIT ?)`).run(target, target, PER_TARGET);
       return id;
     },
     list() { return db.prepare('SELECT id, entry FROM scans ORDER BY id').all().map(row); },

@@ -2,7 +2,7 @@
 
 Revisa la seguridad de un proyecto siguiendo el **OWASP Top 10 (2025)**, el **OWASP API Security Top 10 (2023)** y el **OWASP Mobile Top 10 (2024)** y explica cada problema en lenguaje sencillo, con los pasos para solucionarlo. Hay dos formas de usarlo:
 
-- **Web (PWA)**: analiza un repositorio de GitHub, o de forma limitada una web publicada, desde el navegador.
+- **Web (PWA)**: analiza un repositorio de GitHub, o de forma limitada una web publicada, desde el navegador. Pruébala en **https://m00nl1ght212.github.io/RepoShield/**, sin instalar nada.
 - **App de escritorio (Electron)**: lo mismo y, además, una **carpeta de tu equipo**, para revisar tu directorio de trabajo antes de subirlo. Ver [App de escritorio](#app-de-escritorio-carpetas-locales).
 
 No hay backend: el análisis se hace en tu equipo y el código no se envía a ningún sitio (en la web se descarga de GitHub; en el escritorio se lee del disco). Solo los nombres y versiones de las librerías se consultan en [OSV.dev](https://osv.dev), y se puede desactivar en *Opciones avanzadas*, por ejemplo si son paquetes privados.
@@ -238,3 +238,7 @@ Tras cambiar reglas, `tools/fp_benchmark.py` comprueba que proyectos bien manten
 Si cambias archivos de la app, sube `CACHE` en `sw.js` para que los usuarios instalados reciban la nueva versión.
 
 **Cambiar `electron/main.js`**: cada protección tiene su prueba en `tests/desktop-harness.js`, que arranca el `main.js` real con un repositorio git malicioso y una carpeta con un enlace simbólico hacia fuera. Si añades una protección, añade su prueba y comprueba que falla al quitarla.
+
+## Licencia
+
+[MIT](LICENSE).
