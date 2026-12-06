@@ -1,6 +1,6 @@
 // Service worker: guarda la aplicación para que funcione sin conexión.
 // Las consultas a GitHub y OSV siempre van a la red (los datos deben ser actuales).
-const CACHE = 'reposhield-v33';
+const CACHE = 'reposhield-v34';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/app.js', 'js/theme.js', 'js/worker.js', 'js/engine.js', 'js/scanner.js', 'js/rules.js',

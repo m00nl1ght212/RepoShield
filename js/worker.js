@@ -327,8 +327,8 @@ async function siteReport(eng, site, options, repoError) {
   const { u, html } = site;
   if (html === null) {
     throw new ScanError(t(`No se pudo leer ${u.host} ni encontrar su repositorio de GitHub.`, `${u.host} could not be read and its GitHub repository was not found.`),
-      t('Por seguridad, los navegadores impiden que una web lea otra (política CORS). La app de escritorio sí puede leerla. También puedes introducir directamente el repositorio de GitHub del proyecto.',
-        'For security, browsers stop one website from reading another (CORS policy). The desktop app can read it. You can also enter the project’s GitHub repository directly.'));
+      t('Por seguridad, los navegadores impiden que una web lea otra (política CORS). La app de escritorio sí puede leerla (https://github.com/m00nl1ght212/RepoShield/releases/latest). También puedes introducir directamente el repositorio de GitHub del proyecto.',
+        'For security, browsers stop one website from reading another (CORS policy). The desktop app can read it (https://github.com/m00nl1ght212/RepoShield/releases/latest). You can also enter the project’s GitHub repository directly.'));
   }
   const { findings, deps } = await siteChecks(eng, site, options);
   progress('report', 96, t('Generando informe…', 'Building the report…'));
