@@ -115,7 +115,7 @@ git clone --depth 1 https://github.com/m00nl1ght212/RepoShield ~/.reposhield
 mkdir -p ~/.claude/skills && ln -s ~/.reposhield/skills/reposhield ~/.claude/skills/reposhield
 ```
 
-Para actualizarla, `git -C ~/.reposhield pull --ff-only`. Su lanzador (`scripts/check.mjs`) busca el comprobador en `REPOSHIELD_HOME`, en la copia de RepoShield que contiene la skill y en `~/.reposhield`, así que también sirve si ya tienes RepoShield en otra carpeta: enlaza su `skills/reposhield`.
+Para actualizarla, `git -C ~/.reposhield pull --ff-only`. Su lanzador (`scripts/check.mjs`) busca el comprobador en `REPOSHIELD_HOME`, en la copia de RepoShield que contiene la skill y en `~/.reposhield`, así que también sirve si ya tienes RepoShield clonado con git en otra carpeta: enlaza su `skills/reposhield`. La app de escritorio no incluye la skill.
 
 
 

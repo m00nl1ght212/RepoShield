@@ -18,4 +18,5 @@ if (!checker) {
   process.exit(3);
 }
 const r = spawnSync(process.execPath, [checker, ...process.argv.slice(2)], { stdio: 'inherit' });
+if (r.error) console.error(`RepoShield could not start: ${r.error.message}`);
 process.exit(r.status ?? 2);
