@@ -1,6 +1,6 @@
 ---
 name: reposhield
-description: Scan a project for security problems with RepoShield (OWASP Top 10, API Security Top 10 and Mobile Top 10: exposed secrets, injection, XSS, insecure configuration, vulnerable dependencies) and fix them one at a time, re-checking after each fix. Use when the user asks to check, audit or scan a project folder, a GitHub repository or a website for security problems or vulnerabilities, to fix RepoShield findings or the prompt from its "Fix it with your AI" button, or to make a project pass RepoShield. Also in Spanish ("revisa la seguridad de mi proyecto", "analiza con RepoShield", "arregla las vulnerabilidades").
+description: 'Scan a project for security problems with RepoShield (OWASP Top 10, API Security Top 10 and Mobile Top 10: exposed secrets, injection, XSS, insecure configuration, vulnerable dependencies) and fix them one at a time, re-checking after each fix. Use when the user asks to check, audit or scan a project folder, a GitHub repository or a website for security problems or vulnerabilities, to fix RepoShield findings or the prompt from its "Fix it with your AI" button, or to make a project pass RepoShield. Also in Spanish ("revisa la seguridad de mi proyecto", "analiza con RepoShield", "arregla las vulnerabilidades").'
 ---
 
 # RepoShield
