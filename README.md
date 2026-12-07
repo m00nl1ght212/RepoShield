@@ -106,6 +106,17 @@ Sale con 1 mientras quede algún problema crítico o alto, con 0 si no, y con 2 
 
 En la app empaquetada los dos están fuera del `.asar` (`asarUnpack` en `package.json`), para que cualquier `node` pueda ejecutarlos. No hay una API HTTP a propósito: la app de escritorio no abre ningún puerto, y el comprobador funciona aunque la app esté cerrada. Sus pruebas están en `tests/check.test.mjs` (`node --test tests/check.test.mjs`).
 
+### Skill para Claude Code
+
+La skill `skills/reposhield` le enseña a Claude a usar el comprobador por su cuenta: basta con pedirle «revisa la seguridad de este proyecto» o «arregla lo que encuentre RepoShield». Analiza el proyecto, corrige los problemas de uno en uno, de los más graves a los menos, vuelve a comprobar después de cada arreglo y termina con un resumen de lo que ha cambiado y de lo que tienes que hacer a mano. Para instalarla:
+
+```bash
+git clone --depth 1 https://github.com/m00nl1ght212/RepoShield ~/.reposhield
+mkdir -p ~/.claude/skills && ln -s ~/.reposhield/skills/reposhield ~/.claude/skills/reposhield
+```
+
+Para actualizarla, `git -C ~/.reposhield pull --ff-only`. Su lanzador (`scripts/check.mjs`) busca el comprobador en `REPOSHIELD_HOME`, en la copia de RepoShield que contiene la skill y en `~/.reposhield`, así que también sirve si ya tienes RepoShield en otra carpeta: enlaza su `skills/reposhield`.
+
 
 
 ### Historial y evolución

@@ -81,3 +81,29 @@ test('the MCP server lists its tool and scans a folder', async () => {
   assert.equal(call.structuredContent.seriousLeft, true);
   assert.match(call.content[0].text, /inj-eval/);
 });
+
+// La skill (skills/reposhield) lanza el mismo comprobador, lo encuentre donde lo encuentre.
+const SKILL = path.join(ROOT, 'skills', 'reposhield', 'scripts', 'check.mjs');
+const skill = (script, env, ...args) => spawnSync(process.execPath, [script, ...args, '--no-osv', '--lang', 'en'], { encoding: 'utf8', env: { ...process.env, REPOSHIELD_HOME: '', ...env } });
+
+test('the skill launcher runs the checker of the copy it lives in, also through a symlink', () => {
+  const dir = project({ 'app.js': 'eval(location.hash);\n' });
+  const direct = skill(SKILL, {}, dir);
+  assert.equal(direct.status, 1, direct.stderr);
+  assert.equal(direct.stdout, run(dir).stdout);
+  const link = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'reposhield-skill-')), 'reposhield');
+  fs.symlinkSync(path.dirname(path.dirname(SKILL)), link); // como ~/.claude/skills/reposhield
+  test.after(() => fs.rmSync(path.dirname(link), { recursive: true, force: true }));
+  assert.equal(skill(path.join(link, 'scripts', 'check.mjs'), {}, dir).status, 1);
+});
+
+test('the skill launcher exits with 3 and says how to install RepoShield when it cannot find it', () => {
+  const alone = fs.mkdtempSync(path.join(os.tmpdir(), 'reposhield-alone-'));
+  test.after(() => fs.rmSync(alone, { recursive: true, force: true }));
+  const copy = path.join(alone, 'a', 'b', 'check.mjs');
+  fs.mkdirSync(path.dirname(copy), { recursive: true });
+  fs.copyFileSync(SKILL, copy);
+  const r = skill(copy, { HOME: alone, USERPROFILE: alone }, '.');
+  assert.equal(r.status, 3);
+  assert.match(r.stderr, /git clone --depth 1 https:\/\/github\.com\/m00nl1ght212\/RepoShield ~\/\.reposhield/);
+});
